@@ -1,0 +1,35 @@
+{
+  "theme_info": {
+    "name": "Kiddy",
+    "version": "0.1",
+    "author": "david.alex.cohen",
+    "creation_date": "2026-08-19T00:00:00Z",
+    "exported_by": "Theme Manager v1.0.0"
+  },
+  "content": {
+    "wallpapers": {
+      "present": true,
+      "count": 37
+    },
+    "icons": {
+      "present": false,
+      "system_count": 0,
+      "tool_count": 0,
+      "collection_count": 0
+    },
+    "overlays": {
+      "present": false,
+      "systems": []
+    },
+    "fonts": {
+      "present": false,
+      "og_replaced": false,
+      "next_replaced": false
+    },
+    "settings": {
+      "accents_included": false,
+      "leds_included": false
+    }
+  },
+  "path_mappings": {}
+}
