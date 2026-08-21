@@ -2,10 +2,10 @@
 
 A trimmed, hybrid wallpaper-only NextUI theme:
 
-- **35 wallpapers kept as-is** from
+- **36 wallpapers kept as-is** from
   [Art Book NextUI](../ArtBookNextUI.theme/) by Timothy Bueno (based on Art Book Next
   for ES-DE by Anthony Caccese) — CC-BY-NC-SA, see
-  `../ArtBookNextUI.theme/README.md` for full credits/license: 34 emulator system
+  `../ArtBookNextUI.theme/README.md` for full credits/license: 35 emulator system
   wallpapers, plus `Collections.png` (Collections menu screen). Lives in
   `Wallpapers/SystemWallpapers/`, matched by the `(TAG)` in each filename.
 - **2 custom wallpapers**, matched by exact name in the same folder (no tag
@@ -85,7 +85,7 @@ a time.
    over `adb` (`adb push Kiddy.theme /mnt/SDCARD/.userdata/shared/Aesthetics/Themes/Kiddy`),
    or by ejecting the SD card and copying the folder from a computer.
 3. **Apply the bulk part**: launch Aesthetics from Tools, select "Kiddy", apply.
-   This alone covers all 37 files in `Wallpapers/SystemWallpapers/` — every
+   This alone covers all 38 files in `Wallpapers/SystemWallpapers/` — every
    emulator system that exists in that device's `Roms/` folder, plus Tools,
    Collections, and Recently Played.
 4. **For the 3 shortcut wallpapers**, on the new device:
