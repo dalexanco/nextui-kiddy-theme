@@ -40,16 +40,18 @@ creates if missing).
 
 ## `ShortcutWallpapers/` — NOT auto-applied, install these by hand
 
-`ShortcutWallpapers/Music.png`, `Parental.png`, `Battery.png` are backgrounds for
-paks pinned to the main menu via the **Shortcuts pak**
-(`../../nextui-shortcuts-pak/`). These are **not** part of any bulk-theme-tool
-folder convention — do not put them in `SystemWallpapers/`. Copy each one by hand to
-the real shortcut folder's `.media/bg.png`, e.g.:
+`ShortcutWallpapers/Music.png`, `Parental.png`, `Battery.png`, `Gift.png` are
+backgrounds for paks pinned to the main menu via the **Shortcuts pak**
+(`../../nextui-shortcuts-pak/`) — `Gift.png` matches the "Gift Code" shortcut.
+These are **not** part of any bulk-theme-tool folder convention — do not put them
+in `SystemWallpapers/`. Copy each one by hand to the real shortcut folder's
+`.media/bg.png`, e.g.:
 
 ```sh
 adb push ShortcutWallpapers/Music.png    "/mnt/SDCARD/Roms/<real folder>/.media/bg.png"
 adb push ShortcutWallpapers/Parental.png "/mnt/SDCARD/Roms/<real folder>/.media/bg.png"
 adb push ShortcutWallpapers/Battery.png  "/mnt/SDCARD/Roms/<real folder>/.media/bg.png"
+adb push ShortcutWallpapers/Gift.png     "/mnt/SDCARD/Roms/<real folder>/.media/bg.png"
 ```
 
 Find `<real folder>` with `adb shell "ls /mnt/SDCARD/Roms"` — it will be
@@ -63,10 +65,10 @@ First attempt named these files `<Name> (SHORTCUT).png` in `SystemWallpapers/`,
 betting that bulk-apply would fall back to constructing
 `Roms/<Name> (SHORTCUT)/.media/bg.png` for an unrecognized tag. **This broke in
 practice**: the Shortcuts pak hardcodes the tag `(SHORTCUT)` for *every* tool
-shortcut, so all three files shared one tag. Aesthetics' bulk-apply matches/writes
-by tag, not full name — it silently wrote a single winning image (confirmed via
-`md5sum`: Battery's bytes) into all three shortcut folders, clobbering Music
-Player's and Parental's art. Renaming shortcuts to "Alphabetical" sort (to fix the
+shortcut, so all four files (now including Gift Code) share one tag. Aesthetics'
+bulk-apply matches/writes by tag, not full name — it silently wrote a single
+winning image (confirmed via `md5sum`: Battery's bytes) into all shortcut folders,
+clobbering Music Player's and Parental's art. Renaming shortcuts to "Alphabetical" sort (to fix the
 folder-name-prefix mismatch) would **not** have fixed this — the tag collision is
 structural, not a naming issue. Individual `.pak` folders inside `Tools/` are also
 a distinct `ENTRY_PAK` type in NextUI (`nextui/workspace/all/nextui/nextui.c`,
@@ -88,13 +90,13 @@ a time.
    This alone covers all 38 files in `Wallpapers/SystemWallpapers/` — every
    emulator system that exists in that device's `Roms/` folder, plus Tools,
    Collections, and Recently Played.
-4. **For the 3 shortcut wallpapers**, on the new device:
+4. **For the 4 shortcut wallpapers**, on the new device:
    a. Install the **Shortcuts pak** if not already present.
-   b. Create the three Tool Shortcuts (Music Player, Parental, Battery) — sort
-      position doesn't matter for this manual method.
+   b. Create the four Tool Shortcuts (Music Player, Parental, Battery, Gift Code)
+      — sort position doesn't matter for this manual method.
    c. Find each shortcut's real folder name: `adb shell "ls /mnt/SDCARD/Roms"`.
    d. Push each image by hand as shown in the section above — don't rely on
-      Aesthetics/any bulk tool for these three, see "lesson learned" below for why.
+      Aesthetics/any bulk tool for these, see "lesson learned" below for why.
 
 No `adb`/computer available on-device? Use the **Files** tool pak (already on the
 device, `Tools/tg5040/Files.pak`) to copy and rename `.media/bg.png` files directly
